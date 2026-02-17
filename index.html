@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ironclad Fitness — High-End Personal Training, Austin TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --color-bg: #0c0c0c;
+      --color-surface: #141414;
+      --color-surface-2: #1a1a1a;
+      --color-border: #2a2a2a;
+      --color-text: #f5f0e6;
+      --color-text-muted: #8a857d;
+      --color-accent: #e63946;
+      --color-accent-glow: rgba(230, 57, 70, 0.2);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Aggressive gradient background */
+    .dark-wash {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-bg);
+      background-image:
+        radial-gradient(ellipse 50% 40% at 10% 20%, rgba(230, 57, 70, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 30% at 90% 80%, rgba(230, 57, 70, 0.06) 0%, transparent 50%);
+    }
+
+    /* Diagonal line pattern */
+    .line-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.02;
+      background-image: repeating-linear-gradient(
+        45deg,
+        var(--color-text) 0,
+        var(--color-text) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 0;
+      background: rgba(12, 12, 12, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--color-text);
+    }
+
+    .logo span { color: var(--color-accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-accent {
+      background: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(230, 57, 70, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 40px rgba(230, 57, 70, 0.2);
+    }
+
+    /* HERO - Cinematic entry */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, 
+        rgba(12, 12, 12, 0.6) 0%, 
+        rgba(12, 12, 12, 0.95) 100%);
+    }
+
+    .scroll-prompt {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.3em;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .scroll-prompt:hover { color: var(--color-accent); }
+
+    .scroll-prompt::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--color-text-muted), transparent);
+      margin: 1.5rem auto 0;
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(1.3); opacity: 0.5; }
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1000px;
+      padding: 0 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .hero-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-tag {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 12rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--color-accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* PHILOSOPHY - Horizontal scroll */
+    .philosophy {
+      padding: 10rem 0;
+      position: relative;
+    }
+
+    .philosophy-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      letter-spacing: 0.02em;
+    }
+
+    .horizontal-wrapper {
+      overflow: hidden;
+    }
+
+    .horizontal-track {
+      display: flex;
+      gap: 3rem;
+      padding: 0 4rem;
+      width: max-content;
+    }
+
+    .principle-card {
+      width: 450px;
+      flex-shrink: 0;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .principle-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .principle-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .principle-card:hover {
+      border-color: rgba(230, 57, 70, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .principle-number {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: var(--color-surface-2);
+      line-height: 1;
+      margin-bottom: 1rem;
+      -webkit-text-stroke: 1px var(--color-border);
+    }
+
+    .principle-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .principle-text {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* STATS */
+    .stats {
+      padding: 8rem 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+      position: relative;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-number span {
+      color: var(--color-accent);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* APPROACH */
+    .approach {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .approach-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    .approach-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .approach-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, 
+        rgba(12, 12, 12, 0.95) 0%, 
+        rgba(12, 12, 12, 0.7) 50%,
+        rgba(12, 12, 12, 0.3) 100%);
+    }
+
+    .approach-content {
+      position: relative;
+      max-width: 650px;
+      padding: 4rem;
+    }
+
+    .approach-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .approach-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .approach-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .approach-block {
+      padding: 2rem;
+      background: rgba(20, 20, 20, 0.8);
+      border-left: 3px solid var(--color-accent);
+      backdrop-filter: blur(10px);
+    }
+
+    .approach-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .approach-block p {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      padding: 10rem 0;
+      position: relative;
+    }
+
+    .testimonial-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-icon {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      color: var(--color-accent);
+      opacity: 0.3;
+      line-height: 0.5;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .testimonial-author {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .testimonial-author strong {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    /* CTA */
+    .cta {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, var(--color-accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 10rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .cta-title span {
+      display: block;
+      color: var(--color-accent);
+    }
+
+    .cta-subtitle {
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      margin-bottom: 3rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-logo span { color: var(--color-accent); }
+
+    .footer-info {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .horizontal-track {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 1.5rem;
+      }
+
+      .principle-card {
+        width: 100%;
+      }
+
+      .approach-content {
+        padding: 2rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    /* Geometric decorations */
+    .geo-shape {
+      position: absolute;
+      border: 1px solid var(--color-border);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .geo-1 {
+      width: 300px;
+      height: 300px;
+      top: 20%;
+      right: 5%;
+      transform: rotate(45deg);
+    }
+
+    .geo-2 {
+      width: 200px;
+      height: 200px;
+      bottom: 15%;
+      left: 10%;
+      transform: rotate(15deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="dark-wash"></div>
+  <div class="line-pattern"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">IRONCLAD<span>.</span></a>
+      <a href="#cta" class="btn btn-accent">BOOK CONSULTATION</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&fit=crop" alt="Gym interior">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="scroll-prompt" id="scrollPrompt">
+      SCROLL TO ENTER
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <p class="hero-tag">Austin, Texas</p>
+      <h1 class="hero-title">
+        BUILT
+        <span>DIFFERENT.</span>
+      </h1>
+      <p class="hero-subtitle">Elite 1-on-1 personal training. No classes. No crowds. No compromises. Just results.</p>
+      <a href="#cta" class="btn btn-accent">START YOUR TRANSFORMATION</a>
+    </div>
+
+    <div class="geo-shape geo-1"></div>
+  </section>
+
+  <section class="philosophy" id="philosophy">
+    <div class="container">
+      <div class="philosophy-header">
+        <p class="section-tag">Our Philosophy</p>
+        <h2 class="section-title">THREE PRINCIPLES</h2>
+      </div>
+    </div>
+    <div class="horizontal-wrapper">
+      <div class="horizontal-track">
+        <div class="principle-card reveal">
+          <div class="principle-number">01</div>
+          <h3 class="principle-title">NO SHORTCUTS</h3>
+          <p class="principle-text">Real transformation takes time, discipline, and intelligent programming. We don't sell quick fixes because they don't exist. What we sell is commitment — yours and ours.</p>
+        </div>
+        <div class="principle-card reveal">
+          <div class="principle-number">02</div>
+          <h3 class="principle-title">ONE CLIENT. ONE FOCUS.</h3>
+          <p class="principle-text">When you're with us, you're the only person in the room. No distractions. No sharing attention. Every session is designed around your body, your goals, your life.</p>
+        </div>
+        <div class="principle-card reveal">
+          <div class="principle-number">03</div>
+          <h3 class="principle-title">RESULTS OVER REPUTATION</h3>
+          <p class="principle-text">We don't do flashy. We do effective. Every exercise, every rep, every program is backed by science and refined by experience. Your transformation speaks louder than our marketing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number"><span class="counter" data-target="8">0</span></div>
+          <div class="stat-label">Years in Austin</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number"><span class="counter" data-target="500">0</span><span>+</span></div>
+          <div class="stat-label">Transformations</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number"><span class="counter" data-target="100">0</span><span>%</span></div>
+          <div class="stat-label">Private Sessions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach">
+    <div class="approach-bg">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c149a?w=1400&fit=crop" alt="Training session">
+      <div class="approach-overlay"></div>
+    </div>
+    <div class="approach-content reveal">
+      <p class="approach-tag">The Ironclad Method</p>
+      <h2 class="approach-title">TRAINING THAT ADAPTS TO YOU</h2>
+      <div class="approach-blocks">
+        <div class="approach-block">
+          <h3>ASSESSMENT FIRST</h3>
+          <p>Before we lift anything, we understand everything. Mobility screens, strength baselines, lifestyle analysis. Your program starts with data, not assumptions.</p>
+        </div>
+        <div class="approach-block">
+          <h3>PROGRESSIVE OVERLOAD</h3>
+          <p>We track every rep, every set, every session. Your program evolves as you do — constantly pushing the edge without breaking you down.</p>
+        </div>
+        <div class="approach-block">
+          <h3>RECOVERY INTEGRATION</h3>
+          <p>Sleep, nutrition, stress management — they're not extras. They're part of the program. We coach the whole system, not just the hour in the gym.</p>
+        </div>
+      </div>
+    </div>
+    <div class="geo-shape geo-2"></div>
+  </section>
+
+  <section class="testimonial">
+    <div class="container">
+      <div class="testimonial-content reveal">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">I CAME IN THINKING I KNEW HOW TO TRAIN. EIGHT MONTHS LATER, I'VE LOST 40 POUNDS AND DEADLIFT MORE THAN I DID AT 25. IRONCLAD BROKE EVERYTHING I THOUGHT I KNEW — AND REBUILT IT BETTER.</p>
+        <p class="testimonial-author"><strong>MARCUS CHEN</strong> · TECH EXECUTIVE, 42</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="cta">
+    <div class="cta-content reveal">
+      <h2 class="cta-title">
+        YOUR
+        <span>MOVE.</span>
+      </h2>
+      <p class="cta-subtitle">Book a free consultation. No pressure. No sales pitch. Just a conversation about what's possible.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-accent">BOOK FREE CONSULTATION</a>
+        <a href="#" class="btn btn-ghost">CALL (512) 555-0147</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">IRONCLAD<span>.</span></span>
+      <span class="footer-info">2401 S Congress Ave, Austin TX · (512) 555-0147</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Scroll to enter interaction
+    const scrollPrompt = document.getElementById('scrollPrompt');
+    const heroContent = document.getElementById('heroContent');
+    let hasEntered = false;
+
+    function enterSite() {
+      if (hasEntered) return;
+      hasEntered = true;
+      
+      gsap.to(scrollPrompt, {
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.6,
+        ease: 'power2.inOut'
+      });
+      
+      gsap.to(heroContent, {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        delay: 0.3
+      });
+    }
+
+    scrollPrompt.addEventListener('click', enterSite);
+
+    // Enter on scroll
+    ScrollTrigger.create({
+      trigger: '.hero',
+      start: 'top top',
+      end: '+=100',
+      onUpdate: (self) => {
+        if (self.progress > 0.1) {
+          enterSite();
+        }
+      }
+    });
+
+    // Auto-enter after 3 seconds
+    setTimeout(() => {
+      enterSite();
+    }, 3000);
+
+    // Reveal animations
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.from(el, {
+        y: 60,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power2.inOut',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%'
+        }
+      });
+    });
+
+    // Horizontal scroll for philosophy
+    if (window.innerWidth > 900) {
+      gsap.to('.horizontal-track', {
+        x: () => -(document.querySelector('.horizontal-track').scrollWidth - window.innerWidth + 100),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.horizontal-wrapper',
+          start: 'top top',
+          end: () => '+=' + document.querySelector('.horizontal-track').scrollWidth,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1
+        }
+      });
+    }
+
+    // Principle cards stagger (mobile)
+    if (window.innerWidth <= 900) {
+      gsap.from('.principle-card', {
+        y: 80,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.25,
+        ease: 'power3.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: '.horizontal-track',
+          start: 'top 80%'
+        }
+      });
+    }
+
+    // Stats counters
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      gsap.from(counter, {
+        textContent: 0,
+        duration: 2.5,
+        ease: 'power2.out',
+        snap: { textContent: 1 },
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: counter,
+          start: 'top 85%'
+        },
+        onUpdate: function() {
+          counter.textContent = Math.round(this.targets()[0].textContent);
+        }
+      });
+    });
+
+    // Stats scale in
+    gsap.from('.stat-item', {
+      scale: 0.8,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: 'power2.out',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.stats',
+        start: 'top 75%'
+      }
+    });
+
+    // Approach content slide
+    gsap.from('.approach-content', {
+      x: -100,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power2.inOut',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.approach',
+        start: 'top 60%'
+      }
+    });
+
+    // Approach blocks stagger
+    gsap.from('.approach-block', {
+      x: -60,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: 'power2.out',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.approach-blocks',
+        start: 'top 80%'
+      }
+    });
+
+    // Testimonial punch in
+    gsap.from('.testimonial-content', {
+      scale: 0.9,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power2.inOut',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.testimonial',
+        start: 'top 70%'
+      }
+    });
+
+    // CTA dramatic reveal
+    gsap.from('.cta-content', {
+      y: 80,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power3.out',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.cta',
+        start: 'top 70%'
+      }
+    });
+
+    // Parallax on approach image
+    gsap.to('.approach-bg img', {
+      scale: 1.15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.approach',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+
+    // Geometric shapes drift
+    gsap.to('.geo-1', {
+      rotation: 60,
+      y: -50,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: 'body',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 2
+      }
+    });
+
+    gsap.to('.geo-2', {
+      rotation: 30,
+      y: 30,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.approach',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 2
+      }
+    });
+  </script>
+</body>
+</html>
